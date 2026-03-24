@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | The Red Lion Pub</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>The Red Lion</h1>
+                <p>Est. 1875</p>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="reservations.html">Book a Table</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin/dashboard.html" class="admin-link"><i class="fas fa-crown"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Gallery</h1>
+            <p>A glimpse into The Red Lion experience</p>
+        </div>
+    </section>
+
+    <div class="gallery-filters">
+        <div class="container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="interior">Interior</button>
+            <button class="filter-btn" data-filter="food">Food</button>
+            <button class="filter-btn" data-filter="events">Events</button>
+            <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+    </div>
+
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <section class="instagram-feed">
+        <div class="container">
+            <div class="section-header">
+                <i class="fab fa-instagram"></i>
+                <h2>Follow Us @TheRedLionPub</h2>
+                <a href="#" class="btn-outline-small">Follow on Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>The Red Lion</h3>
+                    <p>Premium craft beers, exquisite dining, and unforgettable experiences since 1875.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="menu.html">Menu & Drinks</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="reservations.html">Reservations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 42 High Street, London, UK</li>
+                        <li><i class="fas fa-phone"></i> +44 20 7946 0138</li>
+                        <li><i class="fas fa-envelope"></i> hello@theredlion.com</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: +44 7700 123456</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours">
+                        <li>Mon-Thu: 11am - 11pm</li>
+                        <li>Fri-Sat: 11am - 1am</li>
+                        <li>Sun: 12pm - 10:30pm</li>
+                        <li class="food-hours">Food Served: 12pm - 9:30pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 The Red Lion Pub. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const galleryItems = [
+            { category: "interior", title: "Main Bar Area", icon: "fa-chalkboard-user", description: "Warm and inviting atmosphere" },
+            { category: "food", title: "Signature Burger", icon: "fa-burger", description: "Our famous Angus beef burger" },
+            { category: "drinks", title: "Craft Beer Selection", icon: "fa-beer-mug-empty", description: "Over 20 craft beers on tap" },
+            { category: "interior", title: "Cozy Corner", icon: "fa-couch", description: "Perfect for intimate gatherings" },
+            { category: "events", title: "Live Music Night", icon: "fa-guitar", description: "Regular performances" },
+            { category: "food", title: "Sunday Roast", icon: "fa-utensils", description: "Traditional British roast" },
+            { category: "drinks", title: "Signature Cocktails", icon: "fa-cocktail", description: "Expertly crafted cocktails" },
+            { category: "events", title: "Pub Quiz", icon: "fa-question-circle", description: "Weekly quiz night" }
+        ];
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        
+        function displayGallery(filter = 'all') {
+            const filtered = filter === 'all' ? galleryItems : galleryItems.filter(item => item.category === filter);
+            
+            galleryGrid.innerHTML = filtered.map(item => `
+                <div class="gallery-item" data-category="${item.category}">
+                    <div class="gallery-item-image">
+                        <i class="fas ${item.icon}"></i>
+                    </div>
+                    <div class="gallery-item-overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        displayGallery();
+        
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                displayGallery(filter);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Red Lion Pub - Premier dining and entertainment destination">
+    <meta name="keywords" content="pub, restaurant, events, bookings, sports bar">
+    <title>The Red Lion Pub | Premier Dining & Entertainment</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>The Red Lion</h1>
+                <p>Est. 1875</p>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservations.html">Book a Table</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin/dashboard.html" class="admin-link"><i class="fas fa-crown"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome to The Red Lion</h1>
+            <p class="hero-subtitle">Where Tradition Meets Excellence</p>
+            <div class="hero-buttons">
+                <a href="reservations.html" class="btn btn-primary">Book a Table <i class="fas fa-arrow-right"></i></a>
+                <a href="menu.html" class="btn btn-outline">View Menu <i class="fas fa-utensils"></i></a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-beer"></i>
+                    <span>20+ Craft Beers</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-trophy"></i>
+                    <span>Best Pub 2024</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span>500+ Happy Guests</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <div class="container">
+            <div class="action-cards">
+                <div class="action-card" onclick="location.href='reservations.html'">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Instant Booking</h3>
+                    <p>Reserve your table in seconds</p>
+                    <span class="action-link">Book Now →</span>
+                </div>
+                <div class="action-card" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp Us</h3>
+                    <p>+44 20 7946 0138</p>
+                    <span class="action-link">Chat Now →</span>
+                </div>
+                <div class="action-card" onclick="location.href='menu.html#specials'">
+                    <i class="fas fa-percent"></i>
+                    <h3>Daily Specials</h3>
+                    <p>Happy Hour 4-7pm</p>
+                    <span class="action-link">View Offers →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu -->
+    <section class="featured">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Signature Dishes</span>
+                <h2>Featured Menu Items</h2>
+                <p>Handcrafted with passion, served with pride</p>
+            </div>
+            <div class="featured-grid" id="featured-menu">
+                <!-- Dynamic content loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="events-preview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What's On</span>
+                <h2>Upcoming Events</h2>
+                <p>Live music, sports, and special nights</p>
+            </div>
+            <div class="events-grid" id="upcoming-events">
+                <!-- Dynamic events -->
+            </div>
+            <div class="text-center">
+                <a href="events.html" class="btn btn-secondary">View All Events <i class="fas fa-calendar-alt"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Guests Say</h2>
+            </div>
+            <div class="testimonial-slider" id="testimonials">
+                <!-- Dynamic testimonials -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & Loyalty -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-gift"></i>
+                <h2>Join The Pride - Loyalty Program</h2>
+                <p>Get exclusive offers, birthday treats, and 10% off your first booking</p>
+                <form id="loyalty-form" class="newsletter-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number">
+                    <button type="submit" class="btn btn-primary">Join Now <i class="fas fa-crown"></i></button>
+                </form>
+                <p class="privacy">By joining, you agree to receive exclusive offers. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>The Red Lion</h3>
+                    <p>Premium craft beers, exquisite dining, and unforgettable experiences since 1875.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="menu.html">Menu & Drinks</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="reservations.html">Reservations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 42 High Street, London, UK</li>
+                        <li><i class="fas fa-phone"></i> +44 20 7946 0138</li>
+                        <li><i class="fas fa-envelope"></i> hello@theredlion.com</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: +44 7700 123456</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours">
+                        <li>Mon-Thu: 11am - 11pm</li>
+                        <li>Fri-Sat: 11am - 1am</li>
+                        <li>Sun: 12pm - 10:30pm</li>
+                        <li class="food-hours">Food Served: 12pm - 9:30pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 The Red Lion Pub. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

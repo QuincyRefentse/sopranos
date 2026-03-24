@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Specials | The Red Lion Pub</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>The Red Lion</h1>
+                <p>Est. 1875</p>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservations.html">Book a Table</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin/dashboard.html" class="admin-link"><i class="fas fa-crown"></i> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Events & Specials</h1>
+            <p>Live music, sports, and unforgettable nights</p>
+        </div>
+    </section>
+
+    <section class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Upcoming</span>
+                <h2>What's On This Month</h2>
+            </div>
+            <div class="events-full-grid" id="all-events"></div>
+        </div>
+    </section>
+
+    <section class="weekly-specials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Daily Deals</span>
+                <h2>Weekly Specials</h2>
+            </div>
+            <div class="specials-grid" id="weekly-specials"></div>
+        </div>
+    </section>
+
+    <section class="private-events">
+        <div class="container">
+            <div class="private-banner">
+                <div class="private-content">
+                    <i class="fas fa-champagne-glasses"></i>
+                    <h2>Host Your Private Event</h2>
+                    <p>Birthday parties, corporate events, wedding receptions - we've got the perfect space for you</p>
+                    <a href="contact.html" class="btn btn-primary">Enquire Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>The Red Lion</h3>
+                    <p>Premium craft beers, exquisite dining, and unforgettable experiences since 1875.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="menu.html">Menu & Drinks</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="reservations.html">Reservations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 42 High Street, London, UK</li>
+                        <li><i class="fas fa-phone"></i> +44 20 7946 0138</li>
+                        <li><i class="fas fa-envelope"></i> hello@theredlion.com</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: +44 7700 123456</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours">
+                        <li>Mon-Thu: 11am - 11pm</li>
+                        <li>Fri-Sat: 11am - 1am</li>
+                        <li>Sun: 12pm - 10:30pm</li>
+                        <li class="food-hours">Food Served: 12pm - 9:30pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 The Red Lion Pub. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const allEvents = [
+            { date: "March 28, 2024", time: "8:00 PM", title: "Live Jazz Night", description: "Featuring The Riverside Quartet", type: "Music", price: "Free Entry" },
+            { date: "March 30, 2024", time: "3:00 PM", title: "Premier League Live", description: "Man City vs Arsenal on 4K screens", type: "Sports", price: "Free Entry" },
+            { date: "April 5, 2024", time: "7:00 PM", title: "Pub Quiz Night", description: "Teams of up to 6, prizes to be won", type: "Games", price: "£2 per person" },
+            { date: "April 12, 2024", time: "9:00 PM", title: "DJ Night", description: "House, funk, and disco classics", type: "Music", price: "Free Entry" },
+            { date: "April 20, 2024", time: "1:00 PM", title: "Sunday Roast Festival", description: "Special roasts from around the UK", type: "Food", price: "From £15" }
+        ];
+
+        const weeklySpecials = [
+            { day: "Monday", offer: "Burger & Beer £12", details: "Any burger + pint of house ale" },
+            { day: "Tuesday", offer: "2-for-1 Steaks", details: "All steaks 2-for-1 from 5pm" },
+            { day: "Wednesday", offer: "Wine Wednesday", details: "25% off all bottles of wine" },
+            { day: "Thursday", offer: "Cocktail Night", details: "Selected cocktails £7" },
+            { day: "Friday", offer: "Happy Hour", details: "4pm-7pm, selected drinks 2-for-1" },
+            { day: "Saturday", offer: "Live Music", details: "Free live entertainment from 8pm" },
+            { day: "Sunday", offer: "Sunday Roast", details: "2 courses for £20" }
+        ];
+
+        const eventsContainer = document.getElementById('all-events');
+        if (eventsContainer) {
+            eventsContainer.innerHTML = allEvents.map(event => `
+                <div class="event-card-large">
+                    <div class="event-date-badge">
+                        <span class="event-day">${event.date.split(',')[0]}</span>
+                        <span class="event-time">${event.time}</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>${event.title}</h3>
+                        <p>${event.description}</p>
+                        <div class="event-meta">
+                            <span class="event-type"><i class="fas fa-tag"></i> ${event.type}</span>
+                            <span class="event-price"><i class="fas fa-pound-sign"></i> ${event.price}</span>
+                        </div>
+                        <a href="reservations.html" class="btn-small">Book Now →</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const specialsContainer = document.getElementById('weekly-specials');
+        if (specialsContainer) {
+            specialsContainer.innerHTML = weeklySpecials.map(special => `
+                <div class="special-card">
+                    <div class="special-day">${special.day}</div>
+                    <h3>${special.offer}</h3>
+                    <p>${special.details}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
